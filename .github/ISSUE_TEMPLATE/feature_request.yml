@@ -1,0 +1,33 @@
+name: Feature Request
+description: Suggest a new feature, optimization, filter, or quality-of-life improvement for Feather.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Target Platform
+      options:
+        - All Platforms
+        - Windows
+        - iOS
+        - macOS
+        - Android
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see added?
+      description: Describe the feature or improvement clearly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would this be useful?
+      description: Explain the problem it solves or how you'd use it in Geometry Dash.
+    validations:
+      required: false

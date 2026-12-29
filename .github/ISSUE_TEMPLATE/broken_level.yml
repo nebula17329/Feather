@@ -1,0 +1,82 @@
+name: Broken Level / Visual Glitch
+description: Report missing, misplaced, flickering, or wrong-colored objects in a specific level.
+title: "[Level]: "
+labels: ["broken-level", "visual-bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Found a level that looks different with **Feather** enabled? Please include the Level ID and where it happens so it can be checked!
+
+  - type: input
+    id: level
+    attributes:
+      label: Level Name & Level ID
+      description: Exact level name and online Level ID (or note if it's an official/local level).
+      placeholder: "Example: Departure (95407096)"
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Where in the level does it happen?
+      description: Give the percentage or approximate timestamp (e.g. 34% or ~0:25).
+      placeholder: "Example: 42% (right after the mirror portal)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - iOS (Beta)
+        - macOS (Experimental)
+        - Android (Experimental)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: preset
+    attributes:
+      label: Graphics Quality Preset
+      description: Note that **Perf** and **Potato** intentionally trade some accuracy/effects for FPS. Please check **Exact** if possible.
+      options:
+        - Exact
+        - Perf
+        - Potato
+        - Custom
+    validations:
+      required: true
+
+  - type: dropdown
+    id: cpu_check
+    attributes:
+      label: Does it still happen on "CPU Only" mode?
+      description: "(Optional) Enable Debug Options -> set Renderer Mode to CPU Only -> re-enter the level."
+      options:
+        - Haven't checked
+        - No, only happens on GPU mode
+        - Yes, happens on CPU Only too
+    validations:
+      required: false
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What looks wrong? (Screenshots help a ton!)
+      description: Describe what's missing/wrong and drag-and-drop screenshots (Stock vs Feather if possible).
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Feather Diagnostics
+      description: "After entering the broken level, open **Geode -> Feather -> Settings -> Support -> Copy Diagnostics** and paste it below."
+      render: text
+      placeholder: "Paste === Feather Diagnostics === output here"
+    validations:
+      required: true

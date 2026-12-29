@@ -1,0 +1,188 @@
+{
+  "geode": "6.0.0",
+  "gd": { "win": "2.2091", "ios": "2.2091", "mac": "2.2091", "android": "2.2091" },
+  "id": "nebula17329.feather",
+  "name": "Feather",
+  "version": "v1.0.0",
+  "developer": "nebula17329",
+  "description": "A pixel-exact GPU rendering and performance optimization mod",
+  "links": {
+    "source": "https://github.com/nebula17329/Feather"
+  },
+  "tags": [
+    "performance",
+    "enhancement",
+    "utility"
+  ],
+  "early-load": true,
+  "dependencies": {
+    "geode.node-ids": ">=v1.20.0"
+  },
+  "incompatibilities": {
+    "iliashdz.bismuth": "*"
+  },
+  "resources": {
+    "files": ["src/third_party/libdeflate-LICENSE.txt", "build/metal-resources/*.metallib"],
+    "sprites": ["resources/feather-badge.png", "resources/feather-btn-icon.png"]
+  },
+  "settings": {
+    "general-header": {
+      "type": "title",
+      "name": "General"
+    },
+    "enabled": {
+      "type": "bool",
+      "name": "Activate Feather",
+      "description": "Apply Feather's optimizations.",
+      "default": true
+    },
+    "graphics-quality": {
+      "type": "custom:graphics-quality",
+      "name": "Graphics Quality",
+      "description": "Exact matches stock pixel-for-pixel. Perf halves shader resolution and relaxes sub-pixel and draw-order guards. Potato also halves world resolution and strips some decoration. Slide to Custom and click it to tune every option. Takes effect on next level entry.",
+      "default": 2,
+      "enable-if": "enabled"
+    },
+    "fix-gd-render-bugs": {
+      "type": "bool",
+      "name": "Fix GD Render Bugs",
+      "description": "Correct missing text, stale object poses, Area Fade respawn flashes, gradient seams, and visual pivot rotation independently of Graphics Quality. Takes effect on next level entry.",
+      "default": false,
+      "enable-if": "enabled"
+    },
+    "frame-extrapolation": {
+      "type": "bool",
+      "name": "Frame Extrapolation",
+      "description": "Smoothly interpolates and extrapolates camera, players, moving objects, rotations, scales, and colors between 240 Hz physics ticks using a low-overshoot centered curve. Automatically yields if another frame extrapolation mod is active. Takes effect on next level entry.",
+      "default": false,
+      "enable-if": "enabled"
+    },
+    "visual-filters-header": {
+      "type": "title",
+      "name": "Visual Filters"
+    },
+    "visual-filter": {
+      "type": "custom:visual-filter",
+      "name": "Visual Filters",
+      "description": "Apply a built-in or custom Filter Studio post-processing filter.",
+      "default": "Off",
+      "enable-if": "enabled && saved:visual-filters-supported"
+    },
+    "visual-filter-gameplay-only": {
+      "type": "bool",
+      "name": "Gameplay Only",
+      "description": "Apply Visual Filters only to level gameplay, keeping in-game UI and menus crisp. Turn off to filter the entire game including menus and UI.",
+      "default": true,
+      "enable-if": "enabled && saved:visual-filters-supported"
+    },
+    "effect-studio": {
+      "type": "custom:effect-studio",
+      "name": "Filter Studio",
+      "description": "Create, edit, export, and import custom post-processing filters. Saved filters appear directly in the Visual Filters selector.",
+      "enable-if": "enabled && saved:visual-filters-supported"
+    },
+    "experimental-header": {
+      "type": "title",
+      "name": "Experimental"
+    },
+    "ios-high-refresh": {
+      "platforms": ["ios"],
+      "type": "bool",
+      "name": "120Hz ProMotion",
+      "description": "Request up to 120 Hz. Experimental on iPhone Pro because Apple's OpenGL ES CAEAGLLayer can limit frame pacing. Mainly useful on iPad Pro or with an ANGLE/Metal launcher. On iPhone, enable CADisableMinimumFrameDurationOnPhone when signing the IPA and turn Low Power Mode off.",
+      "default": false,
+      "enable-if": "enabled"
+    },
+    "editor-speedup": {
+      "type": "bool",
+      "name": "Editor Speedup",
+      "description": "Speeds up level editor loading, saving, and zoomed-out panning. Takes effect on next editor entry.",
+      "default": false,
+      "enable-if": "enabled"
+    },
+    "trigger-overrides": {
+      "type": "custom:trigger-overrides",
+      "name": "Trigger Overrides",
+      "description": "Disable or make individual 2.2 shaders, motion, area, visual, and camera triggers instant. Gameplay-affecting overrides automatically enable Safe Mode so progress will not save.",
+      "enable-if": "enabled"
+    },
+    "between-tick-dirty-redraw": {
+      "platforms": ["win"],
+      "type": "bool",
+      "name": "Between-Tick Dirty Redraw",
+      "description": "Experimental. Above ~350 FPS with Frame Extrapolation off, reuses the last 240 Hz tick frame and only redraws the region around moving particles, trails, and active effects. Falls back automatically during shaders or large changes.",
+      "default": false,
+      "enable-if": "enabled && !frame-extrapolation"
+    },
+    "debug-header": {
+      "type": "title",
+      "name": "Debug"
+    },
+    "debug-options": {
+      "type": "bool",
+      "name": "Enable Debug Options",
+      "description": "Unlock developer and diagnostic tools below (Renderer Mode, Live Pixel Diff, Live Diff Diagnostics, Overdraw Heatmap, Mini Stats HUD). Leave off for normal play.",
+      "default": false,
+      "enable-if": "enabled"
+    },
+    "renderer-mode": {
+      "type": "string",
+      "name": "Renderer Mode",
+      "description": "Auto enables GPU replay on dense levels. Always GPU forces GPU replay on every level. CPU Only skips GPU replay and keeps Feather's CPU optimizations. Takes effect on next level entry.",
+      "default": "Auto",
+      "one-of": ["Auto", "Always GPU", "CPU Only"],
+      "enable-if": "enabled && debug-options && saved:gpu-replay-supported"
+    },
+    "live-pixel-diff": {
+      "platforms": ["win"],
+      "type": "bool",
+      "name": "Live Pixel Diff",
+      "description": "Show RGB differences between stock and Feather amplified 8x. Takes effect on next level entry.",
+      "default": false,
+      "enable-if": "enabled && debug-options && saved:gpu-replay-supported"
+    },
+    "live-diff-diagnostics": {
+      "platforms": ["win"],
+      "type": "bool",
+      "name": "Live Diff Diagnostics",
+      "description": "When Live Pixel Diff catches differing pixels, log the diff screen bounds, Stock vs Feather RGB, and the exact promoted sprites whose GPU quads disagree with Stock.",
+      "default": false,
+      "enable-if": "enabled && debug-options && live-pixel-diff && saved:gpu-replay-supported"
+    },
+    "overdraw-heatmap": {
+      "platforms": ["win"],
+      "type": "bool",
+      "name": "Overdraw Heatmap",
+      "description": "Visualize per-pixel GPU overdraw density in real time (blue = low, green = moderate, yellow/red = high, white = extreme). Reflects Early-Z culling.",
+      "default": false,
+      "enable-if": "enabled && debug-options && saved:visual-filters-supported"
+    },
+    "mini-stats-hud": {
+      "type": "bool",
+      "name": "Mini Stats HUD",
+      "description": "Show Feather's active mode and GPU coverage in the bottom-left corner.",
+      "default": false,
+      "enable-if": "enabled && debug-options"
+    },
+    "support-header": {
+      "type": "title",
+      "name": "Support"
+    },
+    "check-updates": {
+      "type": "bool",
+      "default": true,
+      "name": "Check on Startup",
+      "description": "Check GitHub Releases for newer Feather versions on startup. Never downloads or installs without asking."
+    },
+    "check-updates-now": {
+      "type": "custom:check-updates",
+      "name": "Check for Updates",
+      "description": "Check GitHub Releases right now for a newer version of Feather."
+    },
+    "copy-diagnostics": {
+      "type": "custom:copy-diagnostics",
+      "name": "Copy Diagnostics",
+      "description": "Copies your GPU, Feather settings, last level stats, and detected compatibility mods to the clipboard for bug reports."
+    }
+  }
+}

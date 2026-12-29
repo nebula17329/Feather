@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Download Latest Release
+    url: https://github.com/nebula17329/Feather/releases/latest
+    about: Grab the newest version of Feather before reporting a bug.
+  - name: Support Feather on Ko-fi
+    url: https://ko-fi.com/nebula17529
+    about: Optional donations to support Feather development.

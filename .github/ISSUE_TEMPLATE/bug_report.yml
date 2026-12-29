@@ -1,0 +1,70 @@
+name: Bug / Crash Report
+description: Report a crash, freeze, mod conflict, or unexpected behavior in Feather.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in **Feather**! Please fill out the fields below so it's easy to reproduce and fix.
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - iOS (Beta)
+        - macOS (Experimental)
+        - Android (Experimental)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: preset
+    attributes:
+      label: Graphics Quality Preset
+      options:
+        - Exact
+        - Perf
+        - Potato
+        - Custom
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Briefly describe the bug, crash, or performance issue.
+      placeholder: "Example: Game crashes when entering a level with Frame Extrapolation enabled..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: How can this be triggered consistently? Include a Level Name / ID if it happens in a specific level.
+      placeholder: |
+        1. Open Feather settings and enable ...
+        2. Enter level ... (ID: ...)
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Feather Diagnostics
+      description: "In Geometry Dash, open **Geode -> Feather -> Settings -> Support -> Copy Diagnostics** and paste it below."
+      render: text
+      placeholder: "Paste === Feather Diagnostics === output here"
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Crash Log / Screenshots (Optional)
+      description: Drag and drop screenshots or paste your Geode crash log if the game crashed.
